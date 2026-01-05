@@ -14,9 +14,9 @@ public class ProvidesComponent {
         contextComponent = DaggerContextComponent.builder()
                 .contextModule(new ContextModule(context))
                 .build();
-     }
+    }
 
-    public static ContextComponent getContextComponent(){
+    public static ContextComponent getContextComponent() {
         return contextComponent;
     }
 }

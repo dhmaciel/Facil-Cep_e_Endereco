@@ -3,6 +3,7 @@ package com.example.worlo.cep_mvp.main.util;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
+
 /**
  * Created by worlo on 18/06/2017.
  */
@@ -18,7 +19,8 @@ public abstract class Mask {
         return new TextWatcher() {
             boolean isUpdating;
             String old = "";
-            public void onTextChanged(CharSequence s, int start, int before,int count) {
+
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String str = Mask.unmask(s.toString());
                 String mascara = "";
                 if (isUpdating) {
@@ -43,8 +45,12 @@ public abstract class Mask {
                 ediTxt.setText(mascara);
                 ediTxt.setSelection(mascara.length());
             }
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            public void afterTextChanged(Editable s) {}
+
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            public void afterTextChanged(Editable s) {
+            }
         };
     }
 }

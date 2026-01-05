@@ -32,12 +32,11 @@ public class EnderecoPresenter implements EnderecoMVP.PresenterOps, EnderecoMVP.
 
     @Override
     public void realizarPesquisaEndereco(String uf, String cidade, String logradouro) {
-        if(uf.equals("") || cidade.equals("") || logradouro.equals("")){
+        if (uf.equals("") || cidade.equals("") || logradouro.equals("")) {
             enderecoView.get().showToast(R.string.toast_campos_obrigatorios);
-        }
-        else if(cidade.length() < QTD_MINIMO_CARACTERE_ENDERECO || logradouro.length() < QTD_MINIMO_CARACTERE_ENDERECO ){
+        } else if (cidade.length() < QTD_MINIMO_CARACTERE_ENDERECO || logradouro.length() < QTD_MINIMO_CARACTERE_ENDERECO) {
             enderecoView.get().showToast(R.string.toast_erro_qtd_digitos_invalido_endereco);
-        }else{
+        } else {
             PesquisaEndereco pesquisaEndereco = new PesquisaEndereco(uf, cidade, logradouro);
             enderecoModel.iniciarPesquisaPorEndereco(pesquisaEndereco);
         }
@@ -45,12 +44,12 @@ public class EnderecoPresenter implements EnderecoMVP.PresenterOps, EnderecoMVP.
 
     @Override
     public void onResultRealizarPesquisa(ArrayList<ResultadoPesquisa> resultadoPesquisaList) {
-        if(resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
+        if (resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
                 (resultadoPesquisaList.get(0) != null &&
-                        resultadoPesquisaList.get(0).isResultadoPesquisaValido())){
+                        resultadoPesquisaList.get(0).isResultadoPesquisaValido())) {
 
             enderecoView.get().chamarDetalhesActivity(resultadoPesquisaList);
-        }else{
+        } else {
             enderecoView.get().showToast(R.string.label_main_erro_pesquisa);
         }
     }

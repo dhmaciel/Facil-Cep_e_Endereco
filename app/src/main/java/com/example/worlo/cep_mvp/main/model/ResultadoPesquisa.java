@@ -1,15 +1,15 @@
 package com.example.worlo.cep_mvp.main.model;
 
-import java.io.Serializable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+
+import java.io.Serializable;
 
 /**
  * Created by worlo on 07/05/2017.
  */
 
-public class ResultadoPesquisa implements Serializable
-{
+public class ResultadoPesquisa implements Serializable {
     public static final String NAME_RESULTADO_PESQUISA = "resultado_pesquisa";
 
     @SerializedName("cep")
@@ -113,8 +113,8 @@ public class ResultadoPesquisa implements Serializable
         this.gia = gia;
     }
 
-    public boolean isResultadoPesquisaValido(){
-        if(logradouro != null) return true;
+    public boolean isResultadoPesquisaValido() {
+        if (logradouro != null) return true;
         return false;
     }
 }

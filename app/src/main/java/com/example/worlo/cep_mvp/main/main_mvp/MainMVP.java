@@ -4,7 +4,6 @@ import com.example.worlo.cep_mvp.main.model.PesquisaEndereco;
 import com.example.worlo.cep_mvp.main.model.ResultadoPesquisa;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Created by worlo on 01/04/2017.
@@ -18,43 +17,51 @@ public interface MainMVP {
 
     /**
      * Métodos obrigatórios em View, disponíveis para Presenter
-     *      Presenter -> View
+     * Presenter -> View
      */
-    interface RequiredViewOps{
+    interface RequiredViewOps {
         void showToast(int resourceMsg);
+
         void showAlert(String msg);
+
         void chamarDetalhesActivity(ArrayList<ResultadoPesquisa> resultadoPesquisaList);
     }
 
     /**
      * operações oferecidas ao layer View para comunicação com Presenter
-     *      View -> Presenter
+     * View -> Presenter
      */
-    interface PresenterOps{
+    interface PresenterOps {
         void onConfigurationChanged(RequiredViewOps view);
+
         void onDestroy(boolean isChangingConfig);
+
         void realizarPesquisaCep(String cep);
+
         void realizarPesquisaEndereco(String uf, String cidade, String logradouro);
         // qualquer outra operação a ser chamada pelo View
     }
 
     /**
      * operações oferecidas pelo layer Presenter para comunicações com Model
-     *      Model -> Presenter
+     * Model -> Presenter
      */
-    interface RequiredPresenterOps{
+    interface RequiredPresenterOps {
         void onResultRealizarPesquisa(ArrayList<ResultadoPesquisa> resultadoPesquisaList);
+
         void onError(String msg);
         // qualquer operação de retorno Model -> Presenter
     }
 
     /**
      * operações oferecidos pelo layer Model para comunicações com Presenter
-     *      Presenter -> Model
+     * Presenter -> Model
      */
-    interface ModelOps{
+    interface ModelOps {
         void iniciarPesquisaPorCep(String cep);
+
         void iniciarPesquisaPorEndereco(PesquisaEndereco pesquisaEndereco);
+
         void onDestroy();
         // Qualquer operação referente à dados a ser chamado pelo Presenter
     }

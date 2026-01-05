@@ -11,7 +11,6 @@ import com.example.worlo.cep_mvp.main.model.ResultadoPesquisa;
 import com.example.worlo.cep_mvp.main.web_api.ApiInterface;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 import retrofit2.Call;
 

@@ -8,6 +8,10 @@
     <string name="txt_limpar">Limpar</string>
     <string name="pesquisar">Pesquisar</string>
 
+    <!-- AdMob -->
+    <string name="banner_ad_unit_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="ad_label">Anúncio</string>
+
     <!-- Main Activity-->
 
     <string name="hint_cidade">Cidade</string>

@@ -4,7 +4,6 @@ import android.content.Context;
 
 import com.example.worlo.cep_mvp.R;
 
-import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 

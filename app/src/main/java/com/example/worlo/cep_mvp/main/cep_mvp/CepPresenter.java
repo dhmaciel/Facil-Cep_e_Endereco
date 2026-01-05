@@ -30,7 +30,8 @@ public class CepPresenter implements CepMVP.PresenterOps, CepMVP.RequiredPresent
 
     /**
      * Disparado por Activity após mudança de configuração
-     * @param view  Referência para View
+     *
+     * @param view Referência para View
      */
     @Override
     public void onConfigurationChanged(CepMVP.RequiredViewOps view) {
@@ -39,21 +40,21 @@ public class CepPresenter implements CepMVP.PresenterOps, CepMVP.RequiredPresent
 
     @Override
     public void realizarPesquisaCep(String cep) {
-        if(Mask.unmask(cep).length() < QTD_CARACTERES_CEP){
+        if (Mask.unmask(cep).length() < QTD_CARACTERES_CEP) {
             cepView.get().showToast(R.string.toast_erro_qtd_digitos_invalido_cep);
-        }else{
+        } else {
             cepModel.iniciarPesquisaPorCep(cep);
         }
     }
 
     @Override
     public void onResultRealizarPesquisa(ArrayList<ResultadoPesquisa> resultadoPesquisaList) {
-        if(resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
+        if (resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
                 (resultadoPesquisaList.get(0) != null &&
-                        resultadoPesquisaList.get(0).isResultadoPesquisaValido())){
+                        resultadoPesquisaList.get(0).isResultadoPesquisaValido())) {
 
             cepView.get().chamarDetalhesActivity(resultadoPesquisaList);
-        }else{
+        } else {
             cepView.get().showToast(R.string.label_main_erro_pesquisa);
         }
     }

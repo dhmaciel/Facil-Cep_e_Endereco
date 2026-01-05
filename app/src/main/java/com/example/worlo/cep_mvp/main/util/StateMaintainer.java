@@ -22,9 +22,10 @@ public class StateMaintainer {
 
     /**
      * Construtor
-     * @param fragmentManager       repassa uma referência do FragmentManager
-     * @param stateMaintainerTAG      a TAG utilizada para inserir o fragmento responsável
-     *                              por manter os objetos "vivos"
+     *
+     * @param fragmentManager    repassa uma referência do FragmentManager
+     * @param stateMaintainerTAG a TAG utilizada para inserir o fragmento responsável
+     *                           por manter os objetos "vivos"
      */
     public StateMaintainer(FragmentManager fragmentManager, String stateMaintainerTAG) {
         mFragmentManager = new WeakReference<>(fragmentManager);
@@ -33,8 +34,9 @@ public class StateMaintainer {
 
     /**
      * cria o fragmento responsável por armazenar o objetos
-     * @return  true: criou o framentos e rodou pela primeira vez
-     *          false: o objeto já foi criado, portanto é apenas recuperado
+     *
+     * @return true: criou o framentos e rodou pela primeira vez
+     * false: o objeto já foi criado, portanto é apenas recuperado
      */
     public boolean firstTimeIn() {
         try {
@@ -61,8 +63,9 @@ public class StateMaintainer {
 
     /**
      * Insere objeto a serem preservados durante mudanças de configuração
-     * @param key   TAG de referência para recuperação do objeto
-     * @param obj   Objeto a ser mantido
+     *
+     * @param key TAG de referência para recuperação do objeto
+     * @param obj Objeto a ser mantido
      */
     public void put(String key, Object obj) {
         mStateMaintainerFrag.put(key, obj);
@@ -73,7 +76,8 @@ public class StateMaintainer {
      * Utiliza a classe do Objeto como referência futura.
      * Só deve ser utilizado somente uma vez por classe, caso contrário haverá
      * possíveis conflitos na recuperação dos dados
-     * @param obj   Objeto a ser mantido
+     *
+     * @param obj Objeto a ser mantido
      */
     public void put(Object obj) {
         put(obj.getClass().getName(), obj);
@@ -81,21 +85,23 @@ public class StateMaintainer {
 
     /**
      * Recupera o objeto salvo
-     * @param key   Chave de referência do obj
-     * @param <T>   tipo genérico de retorno
-     * @return      Objeto armazenado
+     *
+     * @param key Chave de referência do obj
+     * @param <T> tipo genérico de retorno
+     * @return Objeto armazenado
      */
     @SuppressWarnings("unchecked")
-    public <T> T get(String key)  {
+    public <T> T get(String key) {
         return mStateMaintainerFrag.get(key);
 
     }
 
     /**
      * Verifica a existência de um objeto com a chave fornecida
-     * @param key   Chave para verificação
-     * @return      true: obj existe
-     *              false: obj insexistente
+     *
+     * @param key Chave para verificação
+     * @return true: obj existe
+     * false: obj insexistente
      */
     public boolean hasKey(String key) {
         return mStateMaintainerFrag.get(key) != null;
@@ -121,8 +127,9 @@ public class StateMaintainer {
 
         /**
          * Insere objetos no hashmap
-         * @param key   Chave de referência
-         * @param obj   Objeto a ser salvo
+         *
+         * @param key Chave de referência
+         * @param obj Objeto a ser salvo
          */
         public void put(String key, Object obj) {
             mData.put(key, obj);
@@ -130,7 +137,8 @@ public class StateMaintainer {
 
         /**
          * Insere objeto utilizando o nome da classe como referência
-         * @param object    Objeto a ser salvo
+         *
+         * @param object Objeto a ser salvo
          */
         public void put(Object object) {
             put(object.getClass().getName(), object);
@@ -138,9 +146,10 @@ public class StateMaintainer {
 
         /**
          * Recupera objeto salvo no hashmap
-         * @param key   Chave de referência
-         * @param <T>   Classe
-         * @return      Objeto salvo
+         *
+         * @param key Chave de referência
+         * @param <T> Classe
+         * @return Objeto salvo
          */
         @SuppressWarnings("unchecked")
         public <T> T get(String key) {

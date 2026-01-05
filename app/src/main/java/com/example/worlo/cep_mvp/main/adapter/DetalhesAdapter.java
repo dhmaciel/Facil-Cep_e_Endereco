@@ -1,10 +1,11 @@
 package com.example.worlo.cep_mvp.main.adapter;
 
-import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.worlo.cep_mvp.R;
 import com.example.worlo.cep_mvp.main.adapter.viewholder.LineHolderDetalhes;
@@ -41,8 +42,8 @@ public class DetalhesAdapter extends RecyclerView.Adapter<LineHolderDetalhes> {
         setTextViewValue(holder.textViewUf, resultadoPesquisaList.get(position).getUf());
     }
 
-    private void setTextViewValue(TextView field, String value){
-        if(value != null && !value.equals("")){
+    private void setTextViewValue(TextView field, String value) {
+        if (value != null && !value.equals("")) {
             field.setText(value);
             field.setVisibility(View.VISIBLE);
         } else {

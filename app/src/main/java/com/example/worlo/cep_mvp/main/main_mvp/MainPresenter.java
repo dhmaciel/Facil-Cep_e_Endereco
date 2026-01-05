@@ -31,7 +31,8 @@ public class MainPresenter implements MainMVP.RequiredPresenterOps, MainMVP.Pres
 
     /**
      * Disparado por Activity após mudança de configuração
-     * @param view  Referência para View
+     *
+     * @param view Referência para View
      */
     @Override
     public void onConfigurationChanged(MainMVP.RequiredViewOps view) {
@@ -40,34 +41,34 @@ public class MainPresenter implements MainMVP.RequiredPresenterOps, MainMVP.Pres
 
     /**
      * Recebe evento {@link MainActivity#onDestroy()}
-     * @param isChangingConfig  Se está mudando de config
+     *
+     * @param isChangingConfig Se está mudando de config
      */
     @Override
     public void onDestroy(boolean isChangingConfig) {
         mView = null;
         mIsChangingConfig = isChangingConfig;
-        if(!isChangingConfig){
+        if (!isChangingConfig) {
             mModel.onDestroy();
         }
     }
 
     @Override
     public void realizarPesquisaCep(String cep) {
-        if(cep.length() < QTD_CARACTERES_CEP){
+        if (cep.length() < QTD_CARACTERES_CEP) {
             mView.get().showToast(R.string.toast_erro_qtd_digitos_invalido_cep);
-        }else{
+        } else {
             mModel.iniciarPesquisaPorCep(cep);
         }
     }
 
     @Override
     public void realizarPesquisaEndereco(String uf, String cidade, String logradouro) {
-        if(uf.equals("") || cidade.equals("") || logradouro.equals("")){
+        if (uf.equals("") || cidade.equals("") || logradouro.equals("")) {
             mView.get().showToast(R.string.toast_campos_obrigatorios);
-        }
-        else if(cidade.length() < QTD_MINIMO_CARACTERE_ENDERECO || logradouro.length() < QTD_MINIMO_CARACTERE_ENDERECO ){
+        } else if (cidade.length() < QTD_MINIMO_CARACTERE_ENDERECO || logradouro.length() < QTD_MINIMO_CARACTERE_ENDERECO) {
             mView.get().showToast(R.string.toast_erro_qtd_digitos_invalido_endereco);
-        }else{
+        } else {
             PesquisaEndereco pesquisaEndereco = new PesquisaEndereco(uf, cidade, logradouro);
             mModel.iniciarPesquisaPorEndereco(pesquisaEndereco);
         }
@@ -75,12 +76,12 @@ public class MainPresenter implements MainMVP.RequiredPresenterOps, MainMVP.Pres
 
     @Override
     public void onResultRealizarPesquisa(ArrayList<ResultadoPesquisa> resultadoPesquisaList) {
-        if(resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
+        if (resultadoPesquisaList != null && resultadoPesquisaList.size() > 0 &&
                 (resultadoPesquisaList.get(0) != null &&
-                resultadoPesquisaList.get(0).isResultadoPesquisaValido())){
+                        resultadoPesquisaList.get(0).isResultadoPesquisaValido())) {
 
             mView.get().chamarDetalhesActivity(resultadoPesquisaList);
-        }else{
+        } else {
             mView.get().showToast(R.string.label_main_erro_pesquisa);
         }
     }

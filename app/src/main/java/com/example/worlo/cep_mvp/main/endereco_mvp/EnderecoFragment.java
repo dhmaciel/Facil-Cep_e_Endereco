@@ -2,14 +2,18 @@ package com.example.worlo.cep_mvp.main.endereco_mvp;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.fragment.app.Fragment;
 
 import com.example.worlo.cep_mvp.R;
 import com.example.worlo.cep_mvp.main.detalhes_mvp.DetalhesActivity;
@@ -22,7 +26,7 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import butterknife.OnItemSelected;
 
-public class EnderecoFragment extends Fragment implements EnderecoMVP.RequiredViewOps{
+public class EnderecoFragment extends Fragment implements EnderecoMVP.RequiredViewOps {
 
     @BindView(R.id.spinner_estados)
     public Spinner spinnerEstados;
@@ -59,6 +63,41 @@ public class EnderecoFragment extends Fragment implements EnderecoMVP.RequiredVi
         return view;
     }
 
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Setup keyboard search button listener for cidade
+        edtCidade.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH ||
+                        (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER &&
+                                event.getAction() == KeyEvent.ACTION_DOWN)) {
+                    // Move focus to logradouro or trigger search
+                    edtLogradouro.requestFocus();
+                    return true;
+                }
+                return false;
+            }
+        });
+
+        // Setup keyboard search button listener for logradouro
+        edtLogradouro.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH ||
+                        (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER &&
+                                event.getAction() == KeyEvent.ACTION_DOWN)) {
+                    // Trigger search when keyboard search button is pressed
+                    onClickPesquisar();
+                    return true;
+                }
+                return false;
+            }
+        });
+    }
+
     public void startMVPOps() {
         presenterOps = new EnderecoPresenter(this);
     }
@@ -76,7 +115,7 @@ public class EnderecoFragment extends Fragment implements EnderecoMVP.RequiredVi
     }
 
     @OnClick(R.id.txt_endereco_limpar)
-    public void onClickLimpar(){
+    public void onClickLimpar() {
         spinnerEstados.setSelection(0);
         edtCidade.setText("");
         edtLogradouro.setText("");
@@ -84,7 +123,7 @@ public class EnderecoFragment extends Fragment implements EnderecoMVP.RequiredVi
     }
 
     @OnClick(R.id.btn_endereco_pesquisar)
-    public void onClickPesquisar(){
+    public void onClickPesquisar() {
         presenterOps.realizarPesquisaEndereco(ufSelecionado,
                 edtCidade.getText().toString(),
                 edtLogradouro.getText().toString());

@@ -16,11 +16,11 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_bottom"
             android:background="@drawable/shape"
             android:orientation="horizontal"
-            android:paddingBottom="@dimen/padding_padrao_campos"
-            android:layout_marginBottom="@dimen/margin_bottom"
-            android:paddingTop="@dimen/padding_padrao_campos">
+            android:paddingTop="@dimen/padding_padrao_campos"
+            android:paddingBottom="@dimen/padding_padrao_campos">
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -35,10 +35,11 @@
                 android:layout_gravity="center"
                 android:background="@android:color/transparent"
                 android:hint="@string/hint_cep"
+                android:imeOptions="actionSearch"
                 android:inputType="number"
+                android:maxLength="9"
                 android:textColor="@color/textColorSecondary"
-                android:textSize="@dimen/text_size_campos"
-                android:maxLength="9"/>
+                android:textSize="@dimen/text_size_campos" />
 
         </LinearLayout>
 
@@ -46,11 +47,11 @@
             android:id="@+id/txt_cep_limpar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:paddingBottom="@dimen/margin_bottom"
             android:text="@string/txt_limpar"
             android:textColor="@color/textColorSecondaryLabel"
-            android:textStyle="bold"
-            android:layout_gravity="end"
-            android:paddingBottom="@dimen/margin_bottom" />
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -62,10 +63,9 @@
                 android:id="@+id/btn_cep_pesquisar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/pesquisar"
                 android:background="@drawable/shape_buttom"
-                android:textColor="@color/textColorPrimary"
-                />
+                android:text="@string/pesquisar"
+                android:textColor="@color/textColorPrimary" />
 
         </LinearLayout>
 

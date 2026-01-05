@@ -44,7 +44,7 @@ public class MainModel implements MainMVP.ModelOps, PesquisaCepDelegate, Pesquis
 
     @Override
     public void iniciarPesquisaPorCep(String cep) {
-        if(context != null){
+        if (context != null) {
             ApiInterface apiService =
                     ApiClient.getClient(context).create(ApiInterface.class);
 
@@ -54,6 +54,7 @@ public class MainModel implements MainMVP.ModelOps, PesquisaCepDelegate, Pesquis
 
     /**
      * Delegate para retorno da asyncTask cep.
+     *
      * @param resultadoPesquisa
      */
     @Override
@@ -67,7 +68,7 @@ public class MainModel implements MainMVP.ModelOps, PesquisaCepDelegate, Pesquis
 
     @Override
     public void iniciarPesquisaPorEndereco(PesquisaEndereco pesquisaEndereco) {
-        if(context != null){
+        if (context != null) {
             ApiInterface apiService =
                     ApiClient.getClient(context).create(ApiInterface.class);
 
@@ -77,6 +78,7 @@ public class MainModel implements MainMVP.ModelOps, PesquisaCepDelegate, Pesquis
 
     /**
      * Delegate para retorno da asyncTask endereco.
+     *
      * @param resultadoPesquisa
      */
     @Override

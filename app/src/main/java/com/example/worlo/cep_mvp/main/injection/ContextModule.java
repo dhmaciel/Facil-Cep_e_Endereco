@@ -18,7 +18,7 @@ public class ContextModule {
     }
 
     @Provides
-    public Context providesContext(){
+    public Context providesContext() {
         return context;
     }
 

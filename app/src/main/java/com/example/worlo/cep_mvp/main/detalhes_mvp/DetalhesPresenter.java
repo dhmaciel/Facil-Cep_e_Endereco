@@ -3,7 +3,6 @@ package com.example.worlo.cep_mvp.main.detalhes_mvp;
 import android.os.Bundle;
 
 import com.example.worlo.cep_mvp.R;
-import com.example.worlo.cep_mvp.main.main_mvp.MainMVP;
 import com.example.worlo.cep_mvp.main.model.ResultadoPesquisa;
 
 import java.lang.ref.WeakReference;
@@ -41,21 +40,21 @@ public class DetalhesPresenter implements DetalhesMVP.RequiredPresenterOps, Deta
 
     @Override
     public void inicializarActivity(Bundle bundle) {
-        if(bundle != null){
+        if (bundle != null) {
             resultadoPesquisaList = (ArrayList<ResultadoPesquisa>) bundle.get(ResultadoPesquisa.NAME_RESULTADO_PESQUISA);
-            if(isListValida()){
+            if (isListValida()) {
                 mView.get().setupRecycler(resultadoPesquisaList);
-            }else{
+            } else {
                 mView.get().showToast(R.string.detalhes_sem_dados);
             }
         }
     }
 
-    private boolean isListValida(){
-        if(resultadoPesquisaList != null && !resultadoPesquisaList.isEmpty()){
-            if(resultadoPesquisaList.size() == 1 && resultadoPesquisaList.iterator().next() == null ){
+    private boolean isListValida() {
+        if (resultadoPesquisaList != null && !resultadoPesquisaList.isEmpty()) {
+            if (resultadoPesquisaList.size() == 1 && resultadoPesquisaList.iterator().next() == null) {
                 return false;
-            }else {
+            } else {
                 return true;
             }
         }

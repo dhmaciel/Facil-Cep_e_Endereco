@@ -15,8 +15,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/shape"
             android:layout_marginBottom="@dimen/margin_bottom"
+            android:background="@drawable/shape"
             android:paddingTop="@dimen/padding_padrao_campos">
 
             <ImageView
@@ -24,54 +24,56 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="top"
                 android:layout_marginTop="4dp"
-                android:src="@mipmap/ic_account_balance"/>
+                android:src="@mipmap/ic_account_balance" />
 
             <Spinner
                 android:id="@+id/spinner_estados"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/margin_bottom"
-                android:paddingTop="@dimen/padding_padrao_campos"
-                />
+                android:paddingTop="@dimen/padding_padrao_campos" />
 
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_bottom"
             android:background="@drawable/shape"
             android:orientation="horizontal"
-            android:layout_marginBottom="@dimen/margin_bottom"
-            android:paddingBottom="@dimen/padding_padrao_campos"
-            android:paddingTop="@dimen/padding_padrao_campos">
+            android:paddingTop="@dimen/padding_padrao_campos"
+            android:paddingBottom="@dimen/padding_padrao_campos">
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
-                android:src="@mipmap/ic_location_city"/>
+                android:src="@mipmap/ic_location_city" />
 
             <EditText
                 android:id="@+id/edt_cidade"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:maxLength="40"
                 android:background="@drawable/shape"
-                android:paddingBottom="@dimen/padding_padrao_campos"
-                android:paddingTop="@dimen/padding_padrao_campos"
-                android:textColor="@color/textColorSecondary"
                 android:hint="@string/hint_cidade"
-                android:textSize="@dimen/text_size_campos"/>
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLength="40"
+                android:maxLines="1"
+                android:paddingTop="@dimen/padding_padrao_campos"
+                android:paddingBottom="@dimen/padding_padrao_campos"
+                android:textColor="@color/textColorSecondary"
+                android:textSize="@dimen/text_size_campos" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_bottom"
             android:background="@drawable/shape"
             android:orientation="horizontal"
-            android:layout_marginBottom="@dimen/margin_bottom"
-            android:paddingBottom="@dimen/padding_padrao_campos"
-            android:paddingTop="@dimen/padding_padrao_campos">
+            android:paddingTop="@dimen/padding_padrao_campos"
+            android:paddingBottom="@dimen/padding_padrao_campos">
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -83,25 +85,27 @@
                 android:id="@+id/edt_logradouro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/textColorSecondary"
                 android:background="@drawable/shape"
-                android:maxLength="50"
                 android:hint="@string/hint_logradouro"
-                android:textSize="@dimen/text_size_campos"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:paddingTop="6dp"
                 android:paddingBottom="6dp"
-                android:paddingTop="6dp"/>
+                android:textColor="@color/textColorSecondary"
+                android:textSize="@dimen/text_size_campos" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/txt_endereco_limpar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/txt_limpar"
-            android:textColor="@color/textColorSecondaryLabel"
-            android:textStyle="bold"
             android:layout_gravity="end"
             android:paddingBottom="@dimen/margin_bottom"
-            />
+            android:text="@string/txt_limpar"
+            android:textColor="@color/textColorSecondaryLabel"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -112,10 +116,9 @@
                 android:id="@+id/btn_endereco_pesquisar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/pesquisar"
                 android:background="@drawable/shape_buttom"
-                android:textColor="@color/textColorPrimary"
-                />
+                android:text="@string/pesquisar"
+                android:textColor="@color/textColorPrimary" />
 
         </LinearLayout>
 

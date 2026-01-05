@@ -10,24 +10,28 @@ import java.util.ArrayList;
 
 public interface CepMVP {
 
-    interface RequiredViewOps{
+    interface RequiredViewOps {
         void showToast(int resourceMsg);
+
         void showAlert(String msg);
+
         void chamarDetalhesActivity(ArrayList<ResultadoPesquisa> resultadoPesquisaList);
     }
 
-    interface PresenterOps{
+    interface PresenterOps {
         void onConfigurationChanged(RequiredViewOps view);
+
         void realizarPesquisaCep(String cep);
 
     }
 
-    interface RequiredPresenterOps{
+    interface RequiredPresenterOps {
         void onResultRealizarPesquisa(ArrayList<ResultadoPesquisa> resultadoPesquisaList);
+
         void onError(String msg);
     }
 
-    interface ModelOps{
+    interface ModelOps {
         void iniciarPesquisaPorCep(String cep);
     }
 }

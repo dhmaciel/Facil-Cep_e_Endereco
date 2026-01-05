@@ -32,7 +32,7 @@ public class CepModel implements CepMVP.ModelOps, PesquisaCepDelegate {
 
     @Override
     public void iniciarPesquisaPorCep(String cep) {
-        if(context != null){
+        if (context != null) {
             ApiInterface apiService =
                     ApiClient.getClient(context).create(ApiInterface.class);
 
@@ -42,6 +42,7 @@ public class CepModel implements CepMVP.ModelOps, PesquisaCepDelegate {
 
     /**
      * Delegate para retorno da asyncTask cep.
+     *
      * @param resultadoPesquisa
      */
     @Override

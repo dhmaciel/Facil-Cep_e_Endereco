@@ -33,7 +33,7 @@ public class EnderecoModel implements EnderecoMVP.ModelOps, PesquisaEnderecoDele
 
     @Override
     public void iniciarPesquisaPorEndereco(PesquisaEndereco pesquisaEndereco) {
-        if(context != null){
+        if (context != null) {
             ApiInterface apiService =
                     ApiClient.getClient(context).create(ApiInterface.class);
 
@@ -43,6 +43,7 @@ public class EnderecoModel implements EnderecoMVP.ModelOps, PesquisaEnderecoDele
 
     /**
      * Delegate para retorno da asyncTask endereco.
+     *
      * @param resultadoPesquisa
      */
     @Override

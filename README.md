@@ -1,63 +1,113 @@
-# Fácil - Cep e Endereço
+# Fácil - CEP e Endereço
 
-<img src="/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" align="left" width="200" hspace="10" vspace="10">
+Aplicativo Android para busca de CEP e endereços brasileiros utilizando a API ViaCEP.
 
-[![](https://play.google.com/intl/en_us/badges/images/badge_new.png)](https://play.google.com/store/apps/details?id=dmobile.example.worlo.cep_mvp&hl=pt_BR)
+## 🎉 Latest Update: AdMob Integration Complete!
 
-Aplicativo android para localização de cep e endereços baseado na arquitetura MVP e na API na api ViaCep: https://viacep.com.br/
+**December 29, 2025** - The app now includes Google AdMob banner advertisements!
 
-## Começando
+👉 **[View Implementation Details](IMPLEMENTATION_COMPLETE.md)** - Complete summary of changes  
+👉 **[Quick Start Guide](ADMOB_QUICK_START.md)** - Start testing immediately
 
-Estas instruções devem lhe guiar como instalar o aplicativo, qual versão da plataforma android necessária e como foi desenvolvido a aplicação.
+**What's New:**
 
-### Pré-requisitos
+- 💰 Banner ads at the bottom of MainActivity (visible across all tabs)
+- 🔧 Separate debug (test ads) and release (production) configurations
+- 🔒 **Secure configuration** - AdMob IDs stored in `local.properties` (not committed to Git)
+- 📱 Updated minimum Android version to 6.0 (API 23)
+- 📚 Comprehensive documentation for setup and release
 
-Para instalação em um dispositivo este deve possuir no mínimo a versão 15 (Ice Cream Sandwich) do sistema android. Para navegar e alterar o código fonte é recomendado a IDE Android Studio com acesso a internet.
+**Security Note:** AdMob IDs are stored in `local.properties` which is in `.gitignore` and never
+committed to version control. See [Security Best Practices](SECURITY_BEST_PRACTICES.md) for details.
 
-### Capturas de telas
+---
 
-[![](https://lh3.googleusercontent.com/wN4Fh199UoeQ2m_xS1RPgwYG2Cga5UQnmIIfsIXhSJR-IDnKxem3d1rmAP5kTtb1Uki6=h500-rw)](https://play.google.com/store/apps/details?id=dmobile.example.worlo.cep_mvp&hl=pt_BR) [![](https://lh3.googleusercontent.com/NDEVh0CiA2aLI9-t78Br8zT7Y1uqUk37GdRNkGOCsgqHSEMYaIZLcnzNqLiJBAij4w=h500-rw)](https://play.google.com/store/apps/details?id=dmobile.example.worlo.cep_mvp&hl=pt_BR)
-[![](https://lh3.googleusercontent.com/GF6OzS46ROJKuE4l0tHp3Z2dxKCd6P6k9vZForm66BMdMGj9_ZusOaFnv_6L81RCok8=h500-rw)](https://play.google.com/store/apps/details?id=dmobile.example.worlo.cep_mvp&hl=pt_BR)
+## Características
 
-### Recursos
+- 🔍 Busca de endereço por CEP
+- 📍 Busca de CEP por endereço (UF, Cidade, Logradouro)
+- 🎨 Interface Material Design
+- 📱 Suporte a múltiplas abas (CEP e Endereço)
+- 💰 **Integração com Google AdMob** (banner ads)
+- 🏗️ Arquitetura MVP (Model-View-Presenter)
+- 💉 Injeção de dependências com Dagger 2
+- 🌐 Requisições HTTP com Retrofit 2
 
-Pesquisa por cep
+## Tecnologias Utilizadas
 
+- **Android SDK**: API 23+ (Android 6.0 Marshmallow e superior)
+- **Java**: Versão 11
+- **Retrofit 2**: Para requisições HTTP
+- **Dagger 2**: Injeção de dependências
+- **ButterKnife**: View binding
+- **Material Design Components**: Interface moderna
+- **ViaCEP API**: Fonte de dados de CEP
+- **Google AdMob**: Monetização com anúncios
+
+## Documentação
+
+### 📖 AdMob & Release
+
+- **[🚀 IMPLEMENTATION COMPLETE](IMPLEMENTATION_COMPLETE.md)** - Overview completo da integração
+- **[⚡ Quick Start Guide](ADMOB_QUICK_START.md)** - Guia rápido para começar
+- **[🔧 AdMob Setup](ADMOB_SETUP.md)** - Instruções detalhadas de configuração
+- **[📋 Release Checklist](RELEASE_CHECKLIST.md)** - Checklist pré-lançamento
+- **[📊 Integration Summary](ADMOB_INTEGRATION_SUMMARY.md)** - Detalhes técnicos
+
+### 🛠️ Development
+- [Configuração do Ambiente](app/ANDROID_STUDIO_SETUP.md)
+- [Configuração de Assinatura](SIGNING_SETUP.md)
+- [Resumo de Modernização](app/MODERNIZATION_SUMMARY.md)
+- [Histórico de Builds](BUILD_SUCCESS.md)
+
+## 🚀 Como Executar
+
+1. Clone o repositório
+2. Abra o projeto no Android Studio
+3. Aguarde a sincronização do Gradle
+4. Execute no emulador ou dispositivo físico
+
+### Builds
+
+**Debug (com anúncios de teste)**:
+
+```bash
+./gradlew assembleDebug
 ```
-Encontrar dados do endereço a partir do cep digitado.
+
+**Release (com anúncios de produção)**:
+
+```bash
+./gradlew assembleRelease
 ```
 
-Pesquisa dados da localidade
+> **Nota**: Antes de fazer o build de release, configure seus IDs de AdMob reais no arquivo
+`app/build.gradle`. Veja [ADMOB_SETUP.md](ADMOB_SETUP.md) para instruções.
 
-```
-Encontrar dados do endereço a partir do estado, cidade e logradouro.
-```
+## 📲 Funcionalidades
 
-## Executando os testes
+### Busca por CEP
 
-Teste de interface se encontra no pacote androidTest
+- Digite um CEP válido (8 dígitos)
+- Clique em "Pesquisar"
+- Visualize os resultados detalhados
 
-* [Testes de Interface](https://github.com/worlock257/Cep_MVP/tree/master/app/src/androidTest/java/com/example/worlo/cep_mvp)
+### Busca por Endereço
 
-### O que cobrem os testes?
+- Selecione o Estado (UF)
+- Digite a Cidade (mínimo 3 caracteres)
+- Digite o Logradouro (mínimo 3 caracteres)
+- Clique em "Pesquisar"
+- Visualize a lista de resultados
 
-O teste de interface cobre todo o funcionamento básico do sistema.
+## 📝 Licença
 
-```
-Pesquisa por cep
+Este projeto está sob a licença MIT.
 
-Pesquisa por dados do endereço
-```
+## 🔗 Links Úteis
 
-## Construído com
-
-* [Butter Knife](http://jakewharton.github.io/butterknife/) - Biblioteca de injeção de view
-* [Retrofit](http://square.github.io/retrofit/) - Cliente HTTP
-* [GSON](https://github.com/google/gson) - Converter objetos java para o formato JSON ou vice-versa.
-* [Dagger2](https://google.github.io/dagger/) - Injeção de depedência
-* [Espresso](https://google.github.io/android-testing-support-library/docs/espresso/) - Testes de UI.
-
-## Autor
-
-* **Douglas Maciel** - *Trabalho inicial* - [worlock257](https://github.com/worlock257)
+- [ViaCEP API](https://viacep.com.br/)
+- [Android Developer Guide](https://developer.android.com/)
+- [Material Design](https://material.io/design)
+- [Google AdMob](https://admob.google.com/)
 

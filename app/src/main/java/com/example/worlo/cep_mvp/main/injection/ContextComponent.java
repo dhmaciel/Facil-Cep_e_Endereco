@@ -16,10 +16,12 @@ import dagger.Component;
 
 @Component(modules = {ContextModule.class})
 @Singleton
-public interface ContextComponent{
+public interface ContextComponent {
     Context context();
 
     void inject(MainModel mainModel);
+
     void inject(CepModel cepModel);
+
     void inject(EnderecoModel enderecoModel);
 }

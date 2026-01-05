@@ -163,7 +163,7 @@ public class CepFragmentTest {
         return intent;
     }
 
-    private ArrayList<ResultadoPesquisa>  executarChamadaMockCep(String cep){
+    private ArrayList<ResultadoPesquisa> executarChamadaMockCep(String cep){
         try{
             Call<ResultadoPesquisa> resultadoPesquisaCall = apiInterface.realizarPesquisaPorCep(cep);
             ArrayList<ResultadoPesquisa> resultadoPesquisaArrayList = new ArrayList<>();

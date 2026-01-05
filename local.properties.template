@@ -1,0 +1,29 @@
+## This file is a TEMPLATE for local.properties
+# Copy this file to "local.properties" and update with your actual values
+# local.properties is in .gitignore and will NOT be committed to version control
+
+# Location of the Android SDK
+# Update this path to match your local Android SDK installation
+sdk.dir=/path/to/your/Android/sdk
+
+# ========================================
+# AdMob Configuration
+# ========================================
+
+# Debug build - Google's test ad IDs (safe for development)
+# You can keep these as-is for testing
+ADMOB_APP_ID_DEBUG=ca-app-pub-3940256099942544~3347511713
+BANNER_AD_UNIT_ID_DEBUG=ca-app-pub-3940256099942544/6300978111
+
+# Release build - Your actual production AdMob IDs
+# REQUIRED before building release APK
+# Get these from: https://admob.google.com/
+# 
+# Steps:
+# 1. Create an AdMob account at https://admob.google.com/
+# 2. Add your app (package: com.example.worlo.cep_mvp)
+# 3. Create a Banner Ad Unit
+# 4. Uncomment the lines below and replace with your actual IDs:
+#
+# ADMOB_APP_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+# BANNER_AD_UNIT_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX

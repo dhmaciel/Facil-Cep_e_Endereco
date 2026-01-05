@@ -1,57 +1,159 @@
-apply plugin: 'com.android.application'
+import org.gradle.api.GradleException
+
+plugins {
+    id 'com.android.application'
+}
+
+// Load keystore properties
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// Load local properties (including AdMob IDs)
+def localPropertiesFile = rootProject.file("local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+
+// AdMob IDs - Load from local.properties or use defaults
+def debugAdmobAppId = localProperties.getProperty('ADMOB_APP_ID_DEBUG', 'ca-app-pub-3940256099942544~3347511713')
+def debugBannerAdUnitId = localProperties.getProperty('BANNER_AD_UNIT_ID_DEBUG', 'ca-app-pub-3940256099942544/6300978111')
+def debugNativeAdUnitId = localProperties.getProperty('NATIVE_AD_UNIT_ID_DEBUG', 'ca-app-pub-3940256099942544/2247696110')
+def releaseAdmobAppId = localProperties.getProperty('ADMOB_APP_ID_RELEASE', '')
+def releaseBannerAdUnitId = localProperties.getProperty('BANNER_AD_UNIT_ID_RELEASE', '')
+def releaseNativeAdUnitId = localProperties.getProperty('NATIVE_AD_UNIT_ID_RELEASE', '')
 
 android {
-    compileSdkVersion 25
-    buildToolsVersion "25.0.2"
+    namespace 'com.example.worlo.cep_mvp'
+    compileSdk 35
+
     defaultConfig {
-        applicationId "com.example.worlo.cep_mvp"
-        minSdkVersion 15
-        targetSdkVersion 25
-        versionCode 1
-        versionName "1.0"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        applicationId "dmobile.example.worlo.cep_mvp"
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName "2.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    signingConfigs {
+        release {
+            // Read from keystore.properties file
+            if (keystorePropertiesFile.exists()) {
+                def storeFilePath = keystoreProperties['storeFile']
+                def keystoreFile = file(storeFilePath)
+
+                if (keystoreFile.exists()) {
+                    storeFile keystoreFile
+                    storePassword keystoreProperties['storePassword'].toString()
+                    keyAlias keystoreProperties['keyAlias'].toString()
+                    keyPassword keystoreProperties['keyPassword'].toString()
+                } else {
+                    println "ERROR: Keystore file not found at: ${storeFilePath}"
+                }
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            buildConfigField "String", "BANNER_AD_UNIT_ID", "\"${debugBannerAdUnitId}\""
+            buildConfigField "String", "NATIVE_AD_UNIT_ID", "\"${debugNativeAdUnitId}\""
+            buildConfigField "String", "ADMOB_APP_ID", "\"${debugAdmobAppId}\""
+            manifestPlaceholders = [ADMOB_APP_ID: debugAdmobAppId]
+        }
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+
+            buildConfigField "String", "BANNER_AD_UNIT_ID", "\"${releaseBannerAdUnitId}\""
+            buildConfigField "String", "NATIVE_AD_UNIT_ID", "\"${releaseNativeAdUnitId}\""
+            buildConfigField "String", "ADMOB_APP_ID", "\"${releaseAdmobAppId}\""
+            manifestPlaceholders = [ADMOB_APP_ID: releaseAdmobAppId]
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.addAll([
+            '--add-exports', 'jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED',
+            '--add-exports', 'jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
+            '--add-exports', 'jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED'
+        ])
+    }
+}
+
+// Validate AdMob release configuration before building release
+tasks.whenTaskAdded { task ->
+    if (task.name.contains('Release') && (task.name.startsWith('assemble') || task.name.startsWith('bundle'))) {
+        task.doFirst {
+            if (releaseAdmobAppId.isEmpty() || releaseBannerAdUnitId.isEmpty()) {
+                throw new GradleException("""
+                    ========================================
+                    Release AdMob IDs not configured!
+                    ========================================
+                    
+                    Add the following to local.properties:
+                    
+                    ADMOB_APP_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+                    BANNER_AD_UNIT_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+                    NATIVE_AD_UNIT_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+                    
+                    Get your AdMob IDs from: https://admob.google.com/
+                    ========================================
+                """.stripIndent())
+            }
         }
     }
 }
 
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    androidTestCompile('com.android.support.test:runner:0.5') {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    androidTestImplementation('androidx.test:runner:1.5.2') {
         // Necessary if your app targets Marshmallow (since the test runner
         // hasn't moved to Marshmallow yet)
         exclude group: 'com.android.support', module: 'support-annotations'
     }
-    androidTestCompile('com.android.support.test:rules:0.5') {
+    androidTestImplementation('androidx.test:rules:1.5.0') {
         exclude group: 'com.android.support', module: 'support-annotations'
     }
-    androidTestCompile('com.android.support.test.espresso:espresso-intents:2.2.2', {
+    androidTestImplementation('androidx.test.espresso:espresso-intents:3.5.1', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
-    androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
+    androidTestImplementation('androidx.test.espresso:espresso-core:3.5.1', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
-    androidTestCompile 'com.squareup.okhttp3:mockwebserver:3.8.0'
-    androidTestCompile "net.vidageek:mirror:1.6.1"
-    compile 'com.squareup.okhttp3:logging-interceptor:3.8.0'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation "net.vidageek:mirror:1.6.1"
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
-    compile 'com.android.support:appcompat-v7:25.3.1'
-    compile 'com.android.support:design:25.3.1'
-    compile 'com.android.support:recyclerview-v7:25.3.1'
-    compile 'com.android.support:cardview-v7:25.3.1'
-    compile 'com.jakewharton:butterknife:8.8.1'
-    compile 'com.android.support.constraint:constraint-layout:1.0.2'
-    compile 'com.squareup.retrofit2:retrofit:2.2.0'
-    compile 'com.squareup.retrofit2:converter-gson:2.3.0'
-    compile 'com.google.code.gson:gson:2.7'
-    compile 'com.google.dagger:dagger:2.9'
-    compile 'com.android.support:support-v4:25.3.1'
-    testCompile 'junit:junit:4.12'
-    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.1'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.9'
-    provided 'javax.annotation:jsr250-api:1.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.jakewharton:butterknife:10.2.3'
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.dagger:dagger:2.50'
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
+    compileOnly 'javax.annotation:jsr250-api:1.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.3'
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.50'
 }
