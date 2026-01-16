@@ -11,18 +11,35 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true">
 
-        <activity android:name=".main.main_mvp.MainActivity"
-            android:theme="@style/MyMaterialTheme">
+        <!-- AdMob App ID -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${ADMOB_APP_ID}" />
+
+        <!-- New Compose-based Main Activity -->
+        <activity
+            android:name=".ui.compose.MainComposeActivity"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- Old Fragment-based Main Activity (kept for reference, not launcher) -->
+        <activity
+            android:name=".main.main_mvp.MainActivity"
+            android:theme="@style/MyMaterialTheme"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false" />
+
         <activity android:name=".main.detalhes_mvp.DetalhesActivity"
             android:label="@string/resultado_name"
-            android:theme="@style/AppTheme">
+            android:theme="@style/MyMaterialTheme"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".main.main_mvp.MainActivity"
+            android:exported="false">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".main.main_mvp.MainActivity" />
