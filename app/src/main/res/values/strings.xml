@@ -28,4 +28,17 @@
     <string name="hint_cep">Cep</string>
     <string name="label_cep">Cep:</string>
 
+    <!-- Error Messages -->
+    <string name="erro_resultado_invalido">CEP não encontrado ou inválido</string>
+    <string name="erro_http">Erro ao conectar com o servidor</string>
+    <string name="erro_conexao">Erro de conexão. Verifique sua internet</string>
+    <string name="erro_nenhum_resultado">Nenhum endereço encontrado</string>
+    <string name="erro_buscar_cep">Erro ao buscar CEP</string>
+    <string name="erro_buscar_endereco">Erro ao buscar endereço</string>
+    <string name="erro_cep_8_digitos">CEP deve conter 8 dígitos</string>
+    <string name="erro_preencher_campos">Preencha todos os campos corretamente</string>
+
+    <!-- AdMob -->
+    <string name="ad_icon_description">Ad icon</string>
+
 </resources>

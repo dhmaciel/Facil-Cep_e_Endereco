@@ -1,57 +1,232 @@
-apply plugin: 'com.android.application'
+import org.gradle.api.GradleException
+
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+// Load keystore properties
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// Load local properties (including AdMob IDs)
+def localPropertiesFile = rootProject.file("local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+
+// AdMob IDs - Load from local.properties or use defaults
+def debugAdmobAppId = localProperties.getProperty('ADMOB_APP_ID_DEBUG', 'ca-app-pub-3940256099942544~3347511713')
+def debugBannerAdUnitId = localProperties.getProperty('BANNER_AD_UNIT_ID_DEBUG', 'ca-app-pub-3940256099942544/6300978111')
+def debugNativeAdUnitId = localProperties.getProperty('NATIVE_AD_UNIT_ID_DEBUG', 'ca-app-pub-3940256099942544/2247696110')
+def releaseAdmobAppId = localProperties.getProperty('ADMOB_APP_ID_RELEASE', '')
+def releaseBannerAdUnitId = localProperties.getProperty('BANNER_AD_UNIT_ID_RELEASE', '')
+def releaseNativeAdUnitId = localProperties.getProperty('NATIVE_AD_UNIT_ID_RELEASE', '')
 
 android {
-    compileSdkVersion 25
-    buildToolsVersion "25.0.2"
+    namespace 'com.example.worlo.cep_mvp'
+    compileSdk 35
+    buildToolsVersion "34.0.0"
+    
+    sourceSets {
+        main {
+            java {
+                // Exclude old Java/MVP code that uses deprecated libraries
+                // Only keep the modernized Kotlin/Compose code
+                exclude '**/main/main_mvp/**'
+                exclude '**/main/detalhes_mvp/**'
+                exclude '**/main/cep_mvp/**'
+                exclude '**/main/background_task/**'
+                exclude '**/main/adapter/**'
+                exclude '**/main/endereco_mvp/**'
+                exclude '**/main/injection/**'
+            }
+        }
+    }
+    
     defaultConfig {
         applicationId "com.example.worlo.cep_mvp"
-        minSdkVersion 15
-        targetSdkVersion 25
-        versionCode 1
-        versionName "1.0"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        minSdk 23
+        targetSdk 35
+        versionCode 4
+        versionName "3.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        vectorDrawables {
+            useSupportLibrary true
+        }
+        
+        buildConfigField "String", "BANNER_AD_UNIT_ID", "\"${debugBannerAdUnitId}\""
+        buildConfigField "String", "NATIVE_AD_UNIT_ID", "\"${debugNativeAdUnitId}\""
+        buildConfigField "String", "ADMOB_APP_ID", "\"${debugAdmobAppId}\""
+        manifestPlaceholders = [ADMOB_APP_ID: debugAdmobAppId]
     }
+    
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+    
     buildTypes {
+        debug {
+            buildConfigField "String", "BANNER_AD_UNIT_ID", "\"${debugBannerAdUnitId}\""
+            buildConfigField "String", "NATIVE_AD_UNIT_ID", "\"${debugNativeAdUnitId}\""
+            buildConfigField "String", "ADMOB_APP_ID", "\"${debugAdmobAppId}\""
+            manifestPlaceholders = [ADMOB_APP_ID: debugAdmobAppId]
+        }
+        
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+
+            buildConfigField "String", "BANNER_AD_UNIT_ID", "\"${releaseBannerAdUnitId}\""
+            buildConfigField "String", "NATIVE_AD_UNIT_ID", "\"${releaseNativeAdUnitId}\""
+            buildConfigField "String", "ADMOB_APP_ID", "\"${releaseAdmobAppId}\""
+            manifestPlaceholders = [ADMOB_APP_ID: releaseAdmobAppId]
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+        compose = true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = '1.5.14'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+        freeCompilerArgs += ["-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"]
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+// Validate AdMob release configuration before building release
+tasks.whenTaskAdded { task ->
+    if (task.name.contains('Release') && (task.name.startsWith('assemble') || task.name.startsWith('bundle'))) {
+        task.doFirst {
+            if (releaseAdmobAppId.isEmpty() || releaseBannerAdUnitId.isEmpty()) {
+                throw new GradleException("""
+                    ========================================
+                    Release AdMob IDs not configured!
+                    ========================================
+                    
+                    Add the following to local.properties:
+                    
+                    ADMOB_APP_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+                    BANNER_AD_UNIT_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+                    NATIVE_AD_UNIT_ID_RELEASE=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+                    
+                    Get your AdMob IDs from: https://admob.google.com/
+                    ========================================
+                """.stripIndent())
+            }
         }
     }
 }
 
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    androidTestCompile('com.android.support.test:runner:0.5') {
-        // Necessary if your app targets Marshmallow (since the test runner
-        // hasn't moved to Marshmallow yet)
-        exclude group: 'com.android.support', module: 'support-annotations'
-    }
-    androidTestCompile('com.android.support.test:rules:0.5') {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    }
-    androidTestCompile('com.android.support.test.espresso:espresso-intents:2.2.2', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    })
-    androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    })
-    androidTestCompile 'com.squareup.okhttp3:mockwebserver:3.8.0'
-    androidTestCompile "net.vidageek:mirror:1.6.1"
-    compile 'com.squareup.okhttp3:logging-interceptor:3.8.0'
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
 
-    compile 'com.android.support:appcompat-v7:25.3.1'
-    compile 'com.android.support:design:25.3.1'
-    compile 'com.android.support:recyclerview-v7:25.3.1'
-    compile 'com.android.support:cardview-v7:25.3.1'
-    compile 'com.jakewharton:butterknife:8.8.1'
-    compile 'com.android.support.constraint:constraint-layout:1.0.2'
-    compile 'com.squareup.retrofit2:retrofit:2.2.0'
-    compile 'com.squareup.retrofit2:converter-gson:2.3.0'
-    compile 'com.google.code.gson:gson:2.7'
-    compile 'com.google.dagger:dagger:2.9'
-    compile 'com.android.support:support-v4:25.3.1'
-    testCompile 'junit:junit:4.12'
-    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.1'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.9'
-    provided 'javax.annotation:jsr250-api:1.0'
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+
+    // Jetpack Compose - Use stable BOM compatible with Kotlin 1.9.24
+    def composeBom = platform('androidx.compose:compose-bom:2023.10.01')
+    implementation composeBom
+    androidTestImplementation composeBom
+
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+
+    // Compose Integration
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
+    implementation 'androidx.navigation:navigation-compose:2.7.7'
+
+    // AndroidX Core
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+
+    // Keep for backwards compatibility with existing XML layouts (can be removed later)
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // Retrofit with Coroutines support
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // Dagger (Keep if needed, or migrate to Hilt later)
+    implementation 'com.google.dagger:dagger:2.50'
+    compileOnly 'javax.annotation:jsr250-api:1.0'
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.50'
+
+    // Note: ButterKnife removed - incompatible with JDK 11+
+    // The new Compose UI doesn't need it
+    // If you need to run old Java activities, consider migrating them to Kotlin/Compose
+
+    // AdMob - Use older version compatible with Kotlin 1.9.24
+    implementation 'com.google.android.gms:play-services-ads:23.5.0'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.5.1'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation "net.vidageek:mirror:1.6.1"
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+}
+
+// Force resolution strategy for Kotlin stdlib
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24'
+    }
 }
