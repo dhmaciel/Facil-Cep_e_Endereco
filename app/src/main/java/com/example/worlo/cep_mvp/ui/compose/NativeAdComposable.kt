@@ -1,31 +1,31 @@
 package com.example.worlo.cep_mvp.ui.compose
 
 import android.util.Log
-import androidx.compose.foundation.Image
+import android.view.LayoutInflater
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.RatingBar
+import android.widget.TextView
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.ui.viewinterop.AndroidView
 import com.example.worlo.cep_mvp.BuildConfig
+import com.example.worlo.cep_mvp.R
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.nativead.NativeAdView
 
 /**
- * Compose-native implementation of AdMob Native Ad
- * Uses pure Compose components instead of AndroidView
+ * Native Ad Composable using AndroidView with proper NativeAdView
+ * This ensures click actions are properly registered with AdMob SDK
  */
 @Composable
 fun NativeAdComposable(
@@ -34,6 +34,7 @@ fun NativeAdComposable(
     val context = LocalContext.current
     var nativeAd by remember { mutableStateOf<NativeAd?>(null) }
     var isLoading by remember { mutableStateOf(true) }
+    var hasError by remember { mutableStateOf(false) }
 
     // Load ad
     DisposableEffect(Unit) {
@@ -44,12 +45,14 @@ fun NativeAdComposable(
                 nativeAd?.destroy()
                 nativeAd = ad
                 isLoading = false
+                hasError = false
                 Log.d("NativeAdComposable", "Native ad loaded successfully")
             }
             .withAdListener(object : AdListener() {
                 override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                     isLoading = false
-                    Log.e("NativeAdComposable", "Failed to load native ad: ${loadAdError.message}")
+                    hasError = true
+                    Log.e("NativeAdComposable", "Failed to load native ad: ${loadAdError.message} (code: ${loadAdError.code})")
                 }
             })
             .build()
@@ -62,10 +65,9 @@ fun NativeAdComposable(
         }
     }
 
-    // Show loading or ad
+    // Show loading, error, or ad
     when {
         isLoading -> {
-            // Optional: Show loading indicator
             Box(
                 modifier = modifier
                     .fillMaxWidth()
@@ -78,8 +80,12 @@ fun NativeAdComposable(
                 )
             }
         }
+        hasError -> {
+            // Don't show anything on error - just collapse the space
+            Spacer(modifier = Modifier.height(0.dp))
+        }
         nativeAd != null -> {
-            NativeAdContent(
+            NativeAdViewComposable(
                 nativeAd = nativeAd!!,
                 modifier = modifier
             )
@@ -88,136 +94,91 @@ fun NativeAdComposable(
 }
 
 /**
- * Renders the native ad content using Compose
+ * Renders native ad using AndroidView with NativeAdView
+ * This properly registers click actions with the AdMob SDK
  */
 @Composable
-private fun NativeAdContent(
+private fun NativeAdViewComposable(
     nativeAd: NativeAd,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    val context = LocalContext.current
+    
+    AndroidView(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            // Ad badge
-            Surface(
-                shape = RoundedCornerShape(4.dp),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.padding(bottom = 8.dp)
-            ) {
-                Text(
-                    text = "Anúncio",
-                    fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                )
-            }
-
-            // Header row (icon + headline + rating)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top
-            ) {
-                // App icon
-                nativeAd.icon?.drawable?.let { drawable ->
-                    val bitmap = drawable.toBitmap()
-                    Image(
-                        bitmap = bitmap.asImageBitmap(),
-                        contentDescription = "Ad icon",
-                        modifier = Modifier
-                            .size(48.dp)
-                            .padding(end = 12.dp),
-                        contentScale = ContentScale.Fit
-                    )
-                }
-
-                // Headline, advertiser, and rating
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
-                    // Headline
-                    nativeAd.headline?.let { headline ->
-                        Text(
-                            text = headline,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    // Star rating and advertiser
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(top = 4.dp)
-                    ) {
-                        nativeAd.starRating?.let { rating ->
-                            if (rating > 0) {
-                                Text(
-                                    text = "★".repeat(rating.toInt()),
-                                    fontSize = 14.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                            }
-                        }
-
-                        nativeAd.advertiser?.let { advertiser ->
-                            Text(
-                                text = advertiser,
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Body text
-            nativeAd.body?.let { body ->
-                Text(
-                    text = body,
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 12.dp)
-                )
-            }
-
-            // Media content (if available)
-            // Note: MediaView requires AndroidView, so we skip it for pure Compose
-            // You can add images if needed using nativeAd.images
-
-            // Call to action button
-            nativeAd.callToAction?.let { ctaText ->
-                Button(
-                    onClick = { 
-                        // The click is handled by AdMob SDK
-                        Log.d("NativeAdComposable", "CTA clicked")
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text(
-                        text = ctaText,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
+        factory = { ctx ->
+            val adView = LayoutInflater.from(ctx)
+                .inflate(R.layout.ad_unified_native, null) as NativeAdView
+            
+            // Populate the native ad view
+            populateNativeAdView(nativeAd, adView)
+            
+            adView
+        },
+        update = { adView ->
+            // Update if needed when recomposition happens
         }
+    )
+}
+
+/**
+ * Populates the NativeAdView with ad data and registers click actions
+ */
+private fun populateNativeAdView(nativeAd: NativeAd, adView: NativeAdView) {
+    // Set the ad components
+    adView.headlineView = adView.findViewById(R.id.ad_headline)
+    adView.bodyView = adView.findViewById(R.id.ad_body)
+    adView.callToActionView = adView.findViewById(R.id.ad_call_to_action)
+    adView.iconView = adView.findViewById(R.id.ad_app_icon)
+    adView.starRatingView = adView.findViewById(R.id.ad_stars)
+    adView.advertiserView = adView.findViewById(R.id.ad_advertiser)
+    adView.mediaView = adView.findViewById(R.id.ad_media)
+
+    // Populate the views with data
+    (adView.headlineView as? TextView)?.text = nativeAd.headline
+    
+    nativeAd.body?.let { body ->
+        (adView.bodyView as? TextView)?.text = body
+        adView.bodyView?.visibility = android.view.View.VISIBLE
+    } ?: run {
+        adView.bodyView?.visibility = android.view.View.GONE
     }
+    
+    nativeAd.callToAction?.let { cta ->
+        (adView.callToActionView as? Button)?.text = cta
+        adView.callToActionView?.visibility = android.view.View.VISIBLE
+    } ?: run {
+        adView.callToActionView?.visibility = android.view.View.INVISIBLE
+    }
+    
+    nativeAd.icon?.let { icon ->
+        (adView.iconView as? ImageView)?.setImageDrawable(icon.drawable)
+        adView.iconView?.visibility = android.view.View.VISIBLE
+    } ?: run {
+        adView.iconView?.visibility = android.view.View.GONE
+    }
+    
+    nativeAd.starRating?.let { rating ->
+        (adView.starRatingView as? RatingBar)?.rating = rating.toFloat()
+        adView.starRatingView?.visibility = android.view.View.VISIBLE
+    } ?: run {
+        adView.starRatingView?.visibility = android.view.View.GONE
+    }
+    
+    nativeAd.advertiser?.let { advertiser ->
+        (adView.advertiserView as? TextView)?.text = advertiser
+        adView.advertiserView?.visibility = android.view.View.VISIBLE
+    } ?: run {
+        adView.advertiserView?.visibility = android.view.View.GONE
+    }
+    
+    // Hide media view to save space - we want a compact ad
+    // MediaView can take up too much space and hide the main content
+    adView.mediaView?.visibility = android.view.View.GONE
+
+    // Register the native ad with the view - THIS IS CRITICAL!
+    // This tells AdMob which views are clickable and handles impressions
+    adView.setNativeAd(nativeAd)
+    
+    Log.d("NativeAdComposable", "Native ad view populated and registered")
 }

@@ -3,6 +3,7 @@ import org.gradle.api.GradleException
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
+    id 'kotlin-kapt'
 }
 
 // Load keystore properties
@@ -32,21 +33,8 @@ android {
     compileSdk 35
     buildToolsVersion "34.0.0"
     
-    sourceSets {
-        main {
-            java {
-                // Exclude old Java/MVP code that uses deprecated libraries
-                // Only keep the modernized Kotlin/Compose code
-                exclude '**/main/main_mvp/**'
-                exclude '**/main/detalhes_mvp/**'
-                exclude '**/main/cep_mvp/**'
-                exclude '**/main/background_task/**'
-                exclude '**/main/adapter/**'
-                exclude '**/main/endereco_mvp/**'
-                exclude '**/main/injection/**'
-            }
-        }
-    }
+    // Note: Legacy Java/MVP code has been moved to app/_legacy_code/ 
+    // for reference but is not compiled
     
     defaultConfig {
         applicationId "com.example.worlo.cep_mvp"
@@ -123,6 +111,12 @@ android {
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
+    }
+    
+    // Configure kapt
+    kapt {
+        correctErrorTypes = true
+        useBuildCache = true
     }
 }
 
@@ -201,7 +195,7 @@ dependencies {
     // Dagger (Keep if needed, or migrate to Hilt later)
     implementation 'com.google.dagger:dagger:2.50'
     compileOnly 'javax.annotation:jsr250-api:1.0'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.50'
+    kapt 'com.google.dagger:dagger-compiler:2.50'
 
     // Note: ButterKnife removed - incompatible with JDK 11+
     // The new Compose UI doesn't need it
@@ -209,6 +203,12 @@ dependencies {
 
     // AdMob - Use older version compatible with Kotlin 1.9.24
     implementation 'com.google.android.gms:play-services-ads:23.5.0'
+
+    // Room Database
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:$room_version"
+    implementation "androidx.room:room-ktx:$room_version"
+    kapt "androidx.room:room-compiler:$room_version"
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

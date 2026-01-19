@@ -7,11 +7,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Primary colors based on Material Design
-private val md_theme_light_primary = Color(0xFF1976D2)
+// Primary colors based on Material Design (Green theme matching the design)
+private val md_theme_light_primary = Color(0xFF2ECC71)  // Fresh green
 private val md_theme_light_onPrimary = Color(0xFFFFFFFF)
-private val md_theme_light_primaryContainer = Color(0xFFD6E3FF)
-private val md_theme_light_onPrimaryContainer = Color(0xFF001B3F)
+private val md_theme_light_primaryContainer = Color(0xFFD6F5E3)
+private val md_theme_light_onPrimaryContainer = Color(0xFF003A1F)
 private val md_theme_light_secondary = Color(0xFF535F70)
 private val md_theme_light_onSecondary = Color(0xFFFFFFFF)
 private val md_theme_light_error = Color(0xFFBA1A1A)
@@ -23,10 +23,10 @@ private val md_theme_light_onBackground = Color(0xFF1A1C1E)
 private val md_theme_light_surface = Color(0xFFFDFCFF)
 private val md_theme_light_onSurface = Color(0xFF1A1C1E)
 
-private val md_theme_dark_primary = Color(0xFFA8C8FF)
-private val md_theme_dark_onPrimary = Color(0xFF003062)
-private val md_theme_dark_primaryContainer = Color(0xFF00468A)
-private val md_theme_dark_onPrimaryContainer = Color(0xFFD6E3FF)
+private val md_theme_dark_primary = Color(0xFF5DE1A2)  // Light green for dark mode
+private val md_theme_dark_onPrimary = Color(0xFF003A1F)
+private val md_theme_dark_primaryContainer = Color(0xFF005030)
+private val md_theme_dark_onPrimaryContainer = Color(0xFFD6F5E3)
 private val md_theme_dark_secondary = Color(0xFFB9C7DA)
 private val md_theme_dark_onSecondary = Color(0xFF243140)
 private val md_theme_dark_error = Color(0xFFFFB4AB)

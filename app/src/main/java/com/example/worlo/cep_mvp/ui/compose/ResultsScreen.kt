@@ -9,10 +9,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.worlo.cep_mvp.BuildConfig
+import com.example.worlo.cep_mvp.R
 import com.example.worlo.cep_mvp.main.model.ResultadoPesquisa
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -30,10 +32,10 @@ fun ResultsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Resultados") },
+                title = { Text(stringResource(R.string.titulo_resultados)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, "Voltar")
+                        Icon(Icons.Default.ArrowBack, stringResource(R.string.voltar))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -83,42 +85,32 @@ fun ResultCard(result: ResultadoPesquisa) {
         ) {
             // CEP
             if (!result.cep.isNullOrBlank()) {
-                ResultField(label = "CEP", value = result.cep)
+                ResultField(label = stringResource(R.string.label_cep), value = result.cep)
             }
 
             // Logradouro
             if (!result.logradouro.isNullOrBlank()) {
-                ResultField(label = "Logradouro", value = result.logradouro)
+                ResultField(label = stringResource(R.string.label_logradouro), value = result.logradouro)
             }
 
             // Complemento
             if (!result.complemento.isNullOrBlank()) {
-                ResultField(label = "Complemento", value = result.complemento)
+                ResultField(label = stringResource(R.string.label_complemento), value = result.complemento)
             }
 
             // Bairro
             if (!result.bairro.isNullOrBlank()) {
-                ResultField(label = "Bairro", value = result.bairro)
+                ResultField(label = stringResource(R.string.label_bairro), value = result.bairro)
             }
 
             // Localidade
             if (!result.localidade.isNullOrBlank()) {
-                ResultField(label = "Cidade", value = result.localidade)
+                ResultField(label = stringResource(R.string.label_cidade), value = result.localidade)
             }
 
             // UF
             if (!result.uf.isNullOrBlank()) {
-                ResultField(label = "Estado", value = result.uf)
-            }
-
-            // IBGE
-            if (!result.ibge.isNullOrBlank()) {
-                ResultField(label = "IBGE", value = result.ibge)
-            }
-
-            // GIA
-            if (!result.gia.isNullOrBlank()) {
-                ResultField(label = "GIA", value = result.gia)
+                ResultField(label = stringResource(R.string.label_uf), value = result.uf)
             }
         }
     }
