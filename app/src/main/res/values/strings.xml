@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fácil - Cep e Endereço</string>
+    <string name="app_name">CEP Brasil – Endereço</string>
     <string name="resultado_name">Resultado Pesquisa</string>
 
     <!-- Geral -->
@@ -7,38 +7,85 @@
     <string name="carregando">carregando...</string>
     <string name="txt_limpar">Limpar</string>
     <string name="pesquisar">Pesquisar</string>
+    <string name="buscar">Consultar</string>
+    <string name="voltar">Voltar</string>
 
-    <!-- Main Activity-->
+    <!-- Main Screen / Tabs -->
+    <string name="titulo_app">Consulta CEP Brasil – Endereço</string>
+    <string name="tab_cep">CEP</string>
+    <string name="tab_endereco">ENDEREÇO</string>
 
-    <string name="hint_cidade">Cidade</string>
-    <string name="hint_logradouro">Logradouro</string>
+    <!-- CEP Search Form -->
+    <string name="label_cep">CEP</string>
+    <string name="hint_cep">00000-000</string>
+    <string name="placeholder_cep">Insira o CEP</string>
+    <string name="limpar_cep">Limpar CEP</string>
+
+    <!-- Address Search Form -->
+    <string name="label_estado">Estado</string>
+    <string name="hint_estado">Selecione o estado</string>
+    <string name="label_cidade">Cidade</string>
+    <string name="hint_cidade">Insira a cidade</string>
+    <string name="label_logradouro">Logradouro</string>
+    <string name="hint_logradouro">Insira o nome da rua</string>
+    <string name="limpar_cidade">Limpar Cidade</string>
+    <string name="limpar_logradouro">Limpar Logradouro</string>
+    <!-- Results Screen -->
+    <string name="titulo_resultados">Resultados</string>
+    <plurals name="resultados_encontrados">
+        <item quantity="one">%d resultado encontrado para "%s"</item>
+        <item quantity="other">%d resultados encontrados para "%s"</item>
+    </plurals>
+    <string name="label_complemento">Complemento</string>
+    <string name="label_bairro">Bairro</string>
+    <string name="label_uf">Estado</string>
+    <string name="label_ibge">IBGE</string>
+    <string name="label_gia">GIA</string>
+    <string name="copiar">Copiar</string>
+    <string name="compartilhar">Compartilhar</string>
+    <string name="endereco_copiado">Endereço copiado!</string>
+    <string name="compartilhar_endereco">Compartilhar endereço</string>
+
+    <!-- Recent Searches -->
+    <string name="titulo_buscas_recentes">Consultas Recentes</string>
+    <string name="bottom_bar_recent">Recentes</string>
+    <string name="remover">Remover</string>
+
+    <!-- Favorites -->
+    <string name="titulo_favoritos">Favoritos</string>
+    <string name="favoritar">Favoritar</string>
+    <string name="endereco_salvo_favoritos">Endereço salvo nos favoritos</string>
+    <string name="endereco_removido_favoritos">Endereço removido dos favoritos</string>
+    <string name="review_prompt_title">Está gostando do app?</string>
+    <string name="review_prompt_rate">Avaliar ⭐</string>
+    <string name="review_prompt_not_now">Agora não</string>
+
+    <!-- Main Activity (Legacy) -->
     <string name="label_main_erro_pesquisa">Sem resultados para pesquisa solicitada!</string>
     <string name="toast_erro_qtd_digitos_invalido_cep">Cep deve possuir 8 caracteres!</string>
     <string name="toast_erro_qtd_digitos_invalido_endereco">Cidade e logradouro deve possuir pelo menos 3 caracteres!</string>
     <string name="toast_campos_obrigatorios">Todos os campos são obrigatórios!</string>
 
-    <!-- Detalhes Activity -->
+    <!-- Detalhes Activity (Legacy) -->
     <string name="detalhes_sem_dados">Sem resultados para pesquisa!</string>
 
+    <!-- Fragment Titles (Legacy) -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="fragment_title_cep">CEP</string>
     <string name="fragment_title_endereco">ENDEREÇO</string>
-
-    <!-- Fragment Cep -->
-    <string name="hint_cep">Cep</string>
-    <string name="label_cep">Cep:</string>
 
     <!-- Error Messages -->
     <string name="erro_resultado_invalido">CEP não encontrado ou inválido</string>
     <string name="erro_http">Erro ao conectar com o servidor</string>
     <string name="erro_conexao">Erro de conexão. Verifique sua internet</string>
     <string name="erro_nenhum_resultado">Nenhum endereço encontrado</string>
-    <string name="erro_buscar_cep">Erro ao buscar CEP</string>
-    <string name="erro_buscar_endereco">Erro ao buscar endereço</string>
+    <string name="erro_buscar_cep">Erro ao consultar CEP</string>
+    <string name="erro_buscar_endereco">Erro ao consultar endereço</string>
     <string name="erro_cep_8_digitos">CEP deve conter 8 dígitos</string>
     <string name="erro_preencher_campos">Preencha todos os campos corretamente</string>
 
     <!-- AdMob -->
-    <string name="ad_icon_description">Ad icon</string>
+    <string name="ad_icon_description">Ícone do anúncio</string>
+    <string name="anuncio">Anúncio</string>
 
 </resources>
