@@ -27,6 +27,12 @@ import com.google.android.gms.ads.nativead.NativeAdView
  * Native Ad Composable using AndroidView with proper NativeAdView
  * This ensures click actions are properly registered with AdMob SDK
  */
+private const val DEBUG_ADS_ENABLED = true
+
+fun shouldShowAds(): Boolean {
+    return if (BuildConfig.DEBUG) DEBUG_ADS_ENABLED else true
+}
+
 @Composable
 fun NativeAdComposable(
     modifier: Modifier = Modifier
@@ -102,8 +108,7 @@ private fun NativeAdViewComposable(
     nativeAd: NativeAd,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    
+
     AndroidView(
         modifier = modifier.fillMaxWidth(),
         factory = { ctx ->
@@ -115,7 +120,7 @@ private fun NativeAdViewComposable(
             
             adView
         },
-        update = { adView ->
+        update = {
             // Update if needed when recomposition happens
         }
     )
